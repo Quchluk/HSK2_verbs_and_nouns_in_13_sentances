@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chinese Sentence Cards</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body, html {
+            margin: 0;
+            padding: 0;
+            background-color: #1a1a1a;
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            color: #fff;
+        }
+        
+        /* Общий контейнер с минимальным отступом от краев экрана */
+        .board {
+            padding: 2px;
+        }
+
+        /* Ряд для каждого предложения */
+        .sentence-row {
+            display: flex;
+            flex-wrap: wrap; /* Длинные предложения переносятся на новую строку */
+            gap: 2px; /* Зазор между карточками */
+            margin-bottom: 2px; /* Точно такой же зазор между предложениями! Убираем пустые дыры */
+        }
+
+        /* Строгий дизайн карточек как в оригинале (без скруглений) */
+        .tile {
+            width: 75px;  /* Строго одинаковая ширина */
+            height: 70px; /* Строго одинаковая высота */
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            cursor: pointer;
+            user-select: none;
+            transition: filter 0.2s, transform 0.1s;
+        }
+
+        .tile:hover:not(.punct) {
+            filter: brightness(1.2);
+        }
+
+        .tile:active:not(.punct) {
+            transform: scale(0.95);
+        }
+
+        /* Лицевая сторона */
+        .front {
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+
+        /* Обратная сторона */
+        .back {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            line-height: 1.1;
+        }
+
+        .back .py {
+            font-size: 0.85rem;
+            font-family: sans-serif;
+            opacity: 0.9;
+            margin-bottom: 3px;
+        }
+
+        .back .ru {
+            font-size: 0.75rem;
+            font-family: sans-serif;
+            font-weight: normal;
+        }
+
+        /* Логика переворота */
+        .tile.flipped .front { display: none; }
+        .tile.flipped .back { display: flex; }
+
+        /* Знаки препинания - узкие, не кликабельные */
+        .punct {
+            width: 30px; 
+            height: 70px;
+            background-color: transparent;
+            color: #666;
+            font-size: 1.6rem;
+            cursor: default;
+        }
+
+        /* Цвета */
+        .c1 { background-color: #3949ab; }
+        .c2 { background-color: #00897b; }
+        .c3 { background-color: #d81b60; }
+        .c4 { background-color: #43a047; }
+        .c5 { background-color: #fb8c00; }
+        .c6 { background-color: #8e24aa; }
+        .c7 { background-color: #546e7a; }
+        .c8 { background-color: #e53935; }
+        .c9 { background-color: #00acc1; }
+        .c10 { background-color: #7cb342; }
+        .c11 { background-color: #f4511e; }
+        .c12 { background-color: #5e35b1; }
+        .c13 { background-color: #c0ca33; color: #111; } 
+    </style>
+</head>
+<body>
+
+<div class="board">
+    <div class="sentence-row">
+        <div class="tile c1" onclick="this.classList.toggle('flipped')">
+            <div class="front">对不起</div>
+            <div class="back"><span class="py">duìbuqǐ</span><span class="ru">извините</span></div>
+        </div>
+        <div class="tile punct">，</div>
+        <div class="tile c1" onclick="this.classList.toggle('flipped')">
+            <div class="front">请问</div>
+            <div class="back"><span class="py">qǐngwèn</span><span class="ru">скажите</span></div>
+        </div>
+        <div class="tile c1" onclick="this.classList.toggle('flipped')">
+            <div class="front">你</div>
+            <div class="back"><span class="py">nǐ</span><span class="ru">ты</span></div>
+        </div>
+        <div class="tile c1" onclick="this.classList.toggle('flipped')">
+            <div class="front">叫</div>
+            <div class="back"><span class="py">jiào</span><span class="ru">зовут</span></div>
+        </div>
+        <div class="tile c1" onclick="this.classList.toggle('flipped')">
+            <div class="front">什么</div>
+            <div class="back"><span class="py">shénme</span><span class="ru">что</span></div>
+        </div>
+        <div class="tile c1" onclick="this.classList.toggle('flipped')">
+            <div class="front">名字</div>
+            <div class="back"><span class="py">míngzi</span><span class="ru">имя</span></div>
+        </div>
+        <div class="tile punct">？</div>
+    </div>
+
+    <div class="sentence-row">
+        <div class="tile c2" onclick="this.classList.toggle('flipped')">
+            <div class="front">我</div>
+            <div class="back"><span class="py">wǒ</span><span class="ru">я</span></div>
+        </div>
+        <div class="tile c2" onclick="this.classList.toggle('flipped')">
+            <div class="front">爸爸</div>
+            <div class="back"><span class="py">bàba</span><span class="ru">папа</span></div>
+        </div>
+        <div class="tile c2" onclick="this.classList.toggle('flipped')">
+            <div class="front">和</div>
+            <div class="back"><span class="py">hé</span><span class="ru">и</span></div>
+        </div>
+        <div class="tile c2" onclick="this.classList.toggle('flipped')">
+            <div class="front">妈妈</div>
+            <div class="back"><span class="py">māma</span><span class="ru">мама</span></div>
+        </div>
+        <div class="tile c2" onclick="this.classList.toggle('flipped')">
+            <div class="front">没有</div>
+            <div class="back"><span class="py">méiyǒu</span><span class="ru">нет</span></div>
+        </div>
+        <div class="tile c2" onclick="this.classList.toggle('flipped')">
+            <div class="front">猫</div>
+            <div class="back"><span class="py">māo</span><span class="ru">кошка</span></div>
+        </div>
+        <div class="tile punct">，</div>
+        <div class="tile c2" onclick="this.classList.toggle('flipped')">
+            <div class="front">他们</div>
+            <div class="back"><span class="py">tāmen</span><span class="ru">они</span></div>
+        </div>
+        <div class="tile c2" onclick="this.classList.toggle('flipped')">
+            <div class="front">有</div>
+            <div class="back"><span class="py">yǒu</span><span class="ru">имеют</span></div>
+        </div>
+        <div class="tile c2" onclick="this.classList.toggle('flipped')">
+            <div class="front">一只</div>
+            <div class="back"><span class="py">yì zhī</span><span class="ru">одна</span></div>
+        </div>
+        <div class="tile c2" onclick="this.classList.toggle('flipped')">
+            <div class="front">狗</div>
+            <div class="back"><span class="py">gǒu</span><span class="ru">собака</span></div>
+        </div>
+        <div class="tile punct">，</div>
+        <div class="tile c2" onclick="this.classList.toggle('flipped')">
+            <div class="front">狗</div>
+            <div class="back"><span class="py">gǒu</span><span class="ru">собака</span></div>
+        </div>
+        <div class="tile c2" onclick="this.classList.toggle('flipped')">
+            <div class="front">是</div>
+            <div class="back"><span class="py">shì</span><span class="ru">есть</span></div>
+        </div>
+        <div class="tile c2" onclick="this.classList.toggle('flipped')">
+            <div class="front">我</div>
+            <div class="back"><span class="py">wǒ</span><span class="ru">мой</span></div>
+        </div>
+        <div class="tile c2" onclick="this.classList.toggle('flipped')">
+            <div class="front">朋友</div>
+            <div class="back"><span class="py">péngyou</span><span class="ru">друг</span></div>
+        </div>
+        <div class="tile c2" onclick="this.classList.toggle('flipped')">
+            <div class="front">的</div>
+            <div class="back"><span class="py">de</span><span class="ru">частица</span></div>
+        </div>
+        <div class="tile punct">。</div>
+    </div>
+
+    <div class="sentence-row">
+        <div class="tile c3" onclick="this.classList.toggle('flipped')">
+            <div class="front">昨天</div>
+            <div class="back"><span class="py">zuótiān</span><span class="ru">вчера</span></div>
+        </div>
+        <div class="tile c3" onclick="this.classList.toggle('flipped')">
+            <div class="front">上午</div>
+            <div class="back"><span class="py">shàngwǔ</span><span class="ru">утром</span></div>
+        </div>
+        <div class="tile c3" onclick="this.classList.toggle('flipped')">
+            <div class="front">下雨</div>
+            <div class="back"><span class="py">xiàyǔ</span><span class="ru">дождь</span></div>
+        </div>
+        <div class="tile punct">，</div>
+        <div class="tile c3" onclick="this.classList.toggle('flipped')">
+            <div class="front">很多</div>
+            <div class="back"><span class="py">hěnduō</span><span class="ru">много</span></div>
+        </div>
+        <div class="tile c3" onclick="this.classList.toggle('flipped')">
+            <div class="front">人</div>
+            <div class="back"><span class="py">rén</span><span class="ru">людей</span></div>
+        </div>
+        <div class="tile c3" onclick="this.classList.toggle('flipped')">
+            <div class="front">来</div>
+            <div class="back"><span class="py">lái</span><span class="ru">приходить</span></div>
+        </div>
+        <div class="tile c3" onclick="this.classList.toggle('flipped')">
+            <div class="front">我</div>
+            <div class="back"><span class="py">wǒ</span><span class="ru">мой</span></div>
+        </div>
+        <div class="tile c3" onclick="this.classList.toggle('flipped')">
+            <div class="front">的</div>
+            <div class="back"><span class="py">de</span><span class="ru">частица</span></div>
+        </div>
+        <div class="tile c3" onclick="this.classList.toggle('flipped')">
+            <div class="front">家</div>
+            <div class="back"><span class="py">jiā</span><span class="ru">дом</span></div>
+        </div>
+        <div class="tile punct">。</div>
+    </div>
+
+    <div class="sentence-row">
+        <div class="tile c4" onclick="this.classList.toggle('flipped')">
+            <div class="front">老师</div>
+            <div class="back"><span class="py">lǎoshī</span><span class="ru">учитель</span></div>
+        </div>
+        <div class="tile punct">、</div>
+        <div class="tile c4" onclick="this.classList.toggle('flipped')">
+            <div class="front">同学</div>
+            <div class="back"><span class="py">tóngxué</span><span class="ru">однокл.</span></div>
+        </div>
+        <div class="tile c4" onclick="this.classList.toggle('flipped')">
+            <div class="front">和</div>
+            <div class="back"><span class="py">hé</span><span class="ru">и</span></div>
+        </div>
+        <div class="tile c4" onclick="this.classList.toggle('flipped')">
+            <div class="front">学生</div>
+            <div class="back"><span class="py">xuésheng</span><span class="ru">студент</span></div>
+        </div>
+        <div class="tile c4" onclick="this.classList.toggle('flipped')">
+            <div class="front">喜欢</div>
+            <div class="back"><span class="py">xǐhuan</span><span class="ru">нравится</span></div>
+        </div>
+        <div class="tile c4" onclick="this.classList.toggle('flipped')">
+            <div class="front">学习</div>
+            <div class="back"><span class="py">xuéxí</span><span class="ru">учиться</span></div>
+        </div>
+        <div class="tile c4" onclick="this.classList.toggle('flipped')">
+            <div class="front">汉语</div>
+            <div class="back"><span class="py">hànyǔ</span><span class="ru">язык</span></div>
+        </div>
+        <div class="tile punct">，</div>
+        <div class="tile c4" onclick="this.classList.toggle('flipped')">
+            <div class="front">读书</div>
+            <div class="back"><span class="py">dúshū</span><span class="ru">читать</span></div>
+        </div>
+        <div class="tile c4" onclick="this.classList.toggle('flipped')">
+            <div class="front">和</div>
+            <div class="back"><span class="py">hé</span><span class="ru">и</span></div>
+        </div>
+        <div class="tile c4" onclick="this.classList.toggle('flipped')">
+            <div class="front">写字</div>
+            <div class="back"><span class="py">xiězì</span><span class="ru">писать</span></div>
+        </div>
+        <div class="tile punct">。</div>
+    </div>
+
+    <div class="sentence-row">
+        <div class="tile c5" onclick="this.classList.toggle('flipped')">
+            <div class="front">明天</div>
+            <div class="back"><span class="py">míngtiān</span><span class="ru">завтра</span></div>
+        </div>
+        <div class="tile c5" onclick="this.classList.toggle('flipped')">
+            <div class="front">下午</div>
+            <div class="back"><span class="py">xiàwǔ</span><span class="ru">днем</span></div>
+        </div>
+        <div class="tile c5" onclick="this.classList.toggle('flipped')">
+            <div class="front">我们</div>
+            <div class="back"><span class="py">wǒmen</span><span class="ru">мы</span></div>
+        </div>
+        <div class="tile c5" onclick="this.classList.toggle('flipped')">
+            <div class="front">坐飞机</div>
+            <div class="back"><span class="py">zuò fēijī</span><span class="ru">лететь</span></div>
+        </div>
+        <div class="tile c5" onclick="this.classList.toggle('flipped')">
+            <div class="front">去</div>
+            <div class="back"><span class="py">qù</span><span class="ru">ехать</span></div>
+        </div>
+        <div class="tile c5" onclick="this.classList.toggle('flipped')">
+            <div class="front">中国</div>
+            <div class="back"><span class="py">zhōngguó</span><span class="ru">Китай</span></div>
+        </div>
+        <div class="tile c5" onclick="this.classList.toggle('flipped')">
+            <div class="front">北京</div>
+            <div class="back"><span class="py">běijīng</span><span class="ru">Пекин</span></div>
+        </div>
+        <div class="tile punct">。</div>
+    </div>
+
+    <div class="sentence-row">
+        <div class="tile c6" onclick="this.classList.toggle('flipped')">
+            <div class="front">今天</div>
+            <div class="back"><span class="py">jīntiān</span><span class="ru">сегодня</span></div>
+        </div>
+        <div class="tile c6" onclick="this.classList.toggle('flipped')">
+            <div class="front">中午</div>
+            <div class="back"><span class="py">zhōngwǔ</span><span class="ru">полдень</span></div>
+        </div>
+        <div class="tile punct">，</div>
+        <div class="tile c6" onclick="this.classList.toggle('flipped')">
+            <div class="front">王</div>
+            <div class="back"><span class="py">wáng</span><span class="ru">Ван</span></div>
+        </div>
+        <div class="tile c6" onclick="this.classList.toggle('flipped')">
+            <div class="front">先生</div>
+            <div class="back"><span class="py">xiānsheng</span><span class="ru">господин</span></div>
+        </div>
+        <div class="tile c6" onclick="this.classList.toggle('flipped')">
+            <div class="front">在</div>
+            <div class="back"><span class="py">zài</span><span class="ru">в</span></div>
+        </div>
+        <div class="tile c6" onclick="this.classList.toggle('flipped')">
+            <div class="front">饭店</div>
+            <div class="back"><span class="py">fàndiàn</span><span class="ru">ресторан</span></div>
+        </div>
+        <div class="tile c6" onclick="this.classList.toggle('flipped')">
+            <div class="front">吃</div>
+            <div class="back"><span class="py">chī</span><span class="ru">есть</span></div>
+        </div>
+        <div class="tile c6" onclick="this.classList.toggle('flipped')">
+            <div class="front">米饭</div>
+            <div class="back"><span class="py">mǐfàn</span><span class="ru">рис</span></div>
+        </div>
+        <div class="tile c6" onclick="this.classList.toggle('flipped')">
+            <div class="front">和</div>
+            <div class="back"><span class="py">hé</span><span class="ru">и</span></div>
+        </div>
+        <div class="tile c6" onclick="this.classList.toggle('flipped')">
+            <div class="front">菜</div>
+            <div class="back"><span class="py">cài</span><span class="ru">еда</span></div>
+        </div>
+        <div class="tile punct">，</div>
+        <div class="tile c6" onclick="this.classList.toggle('flipped')">
+            <div class="front">喝</div>
+            <div class="back"><span class="py">hē</span><span class="ru">пить</span></div>
+        </div>
+        <div class="tile c6" onclick="this.classList.toggle('flipped')">
+            <div class="front">杯子</div>
+            <div class="back"><span class="py">bēizi</span><span class="ru">стакан</span></div>
+        </div>
+        <div class="tile c6" onclick="this.classList.toggle('flipped')">
+            <div class="front">里</div>
+            <div class="back"><span class="py">lǐ</span><span class="ru">внутри</span></div>
+        </div>
+        <div class="tile c6" onclick="this.classList.toggle('flipped')">
+            <div class="front">的</div>
+            <div class="back"><span class="py">de</span><span class="ru">частица</span></div>
+        </div>
+        <div class="tile c6" onclick="this.classList.toggle('flipped')">
+            <div class="front">水</div>
+            <div class="back"><span class="py">shuǐ</span><span class="ru">вода</span></div>
+        </div>
+        <div class="tile c6" onclick="this.classList.toggle('flipped')">
+            <div class="front">和</div>
+            <div class="back"><span class="py">hé</span><span class="ru">и</span></div>
+        </div>
+        <div class="tile c6" onclick="this.classList.toggle('flipped')">
+            <div class="front">茶</div>
+            <div class="back"><span class="py">chá</span><span class="ru">чай</span></div>
+        </div>
+        <div class="tile punct">。</div>
+    </div>
+
+    <div class="sentence-row">
+        <div class="tile c7" onclick="this.classList.toggle('flipped')">
+            <div class="front">这个</div>
+            <div class="back"><span class="py">zhège</span><span class="ru">этот</span></div>
+        </div>
+        <div class="tile c7" onclick="this.classList.toggle('flipped')">
+            <div class="front">星期</div>
+            <div class="back"><span class="py">xīngqī</span><span class="ru">неделя</span></div>
+        </div>
+        <div class="tile punct">，</div>
+        <div class="tile c7" onclick="this.classList.toggle('flipped')">
+            <div class="front">我们</div>
+            <div class="back"><span class="py">wǒmen</span><span class="ru">мы</span></div>
+        </div>
+        <div class="tile c7" onclick="this.classList.toggle('flipped')">
+            <div class="front">在</div>
+            <div class="back"><span class="py">zài</span><span class="ru">в</span></div>
+        </div>
+        <div class="tile c7" onclick="this.classList.toggle('flipped')">
+            <div class="front">商店</div>
+            <div class="back"><span class="py">shāngdiàn</span><span class="ru">магазин</span></div>
+        </div>
+        <div class="tile c7" onclick="this.classList.toggle('flipped')">
+            <div class="front">用</div>
+            <div class="back"><span class="py">yòng</span><span class="ru">исп.</span></div>
+        </div>
+        <div class="tile c7" onclick="this.classList.toggle('flipped')">
+            <div class="front">钱</div>
+            <div class="back"><span class="py">qián</span><span class="ru">деньги</span></div>
+        </div>
+        <div class="tile c7" onclick="this.classList.toggle('flipped')">
+            <div class="front">买</div>
+            <div class="back"><span class="py">mǎi</span><span class="ru">купить</span></div>
+        </div>
+        <div class="tile c7" onclick="this.classList.toggle('flipped')">
+            <div class="front">了</div>
+            <div class="back"><span class="py">le</span><span class="ru">частица</span></div>
+        </div>
+        <div class="tile c7" onclick="this.classList.toggle('flipped')">
+            <div class="front">很多</div>
+            <div class="back"><span class="py">hěnduō</span><span class="ru">много</span></div>
+        </div>
+        <div class="tile c7" onclick="this.classList.toggle('flipped')">
+            <div class="front">东西</div>
+            <div class="back"><span class="py">dōngxi</span><span class="ru">вещи</span></div>
+        </div>
+        <div class="tile punct">：</div>
+        <div class="tile c7" onclick="this.classList.toggle('flipped')">
+            <div class="front">衣服</div>
+            <div class="back"><span class="py">yīfu</span><span class="ru">одежда</span></div>
+        </div>
+        <div class="tile punct">、</div>
+        <div class="tile c7" onclick="this.classList.toggle('flipped')">
+            <div class="front">水果</div>
+            <div class="back"><span class="py">shuǐguǒ</span><span class="ru">фрукты</span></div>
+        </div>
+        <div class="tile c7" onclick="this.classList.toggle('flipped')">
+            <div class="front">和</div>
+            <div class="back"><span class="py">hé</span><span class="ru">и</span></div>
+        </div>
+        <div class="tile c7" onclick="this.classList.toggle('flipped')">
+            <div class="front">苹果</div>
+            <div class="back"><span class="py">píngguǒ</span><span class="ru">яблоко</span></div>
+        </div>
+        <div class="tile punct">。</div>
+    </div>
+
+    <div class="sentence-row">
+        <div class="tile c8" onclick="this.classList.toggle('flipped')">
+            <div class="front">现在</div>
+            <div class="back"><span class="py">xiànzài</span><span class="ru">сейчас</span></div>
+        </div>
+        <div class="tile c8" onclick="this.classList.toggle('flipped')">
+            <div class="front">是</div>
+            <div class="back"><span class="py">shì</span><span class="ru">есть</span></div>
+        </div>
+        <div class="tile c8" onclick="this.classList.toggle('flipped')">
+            <div class="front">八</div>
+            <div class="back"><span class="py">bā</span><span class="ru">8</span></div>
+        </div>
+        <div class="tile c8" onclick="this.classList.toggle('flipped')">
+            <div class="front">点</div>
+            <div class="back"><span class="py">diǎn</span><span class="ru">часов</span></div>
+        </div>
+        <div class="tile c8" onclick="this.classList.toggle('flipped')">
+            <div class="front">十</div>
+            <div class="back"><span class="py">shí</span><span class="ru">10</span></div>
+        </div>
+        <div class="tile c8" onclick="this.classList.toggle('flipped')">
+            <div class="front">分钟</div>
+            <div class="back"><span class="py">fēnzhōng</span><span class="ru">минут</span></div>
+        </div>
+        <div class="tile punct">，</div>
+        <div class="tile c8" onclick="this.classList.toggle('flipped')">
+            <div class="front">医生</div>
+            <div class="back"><span class="py">yīshēng</span><span class="ru">врач</span></div>
+        </div>
+        <div class="tile c8" onclick="this.classList.toggle('flipped')">
+            <div class="front">开</div>
+            <div class="back"><span class="py">kāi</span><span class="ru">водить</span></div>
+        </div>
+        <div class="tile c8" onclick="this.classList.toggle('flipped')">
+            <div class="front">出租车</div>
+            <div class="back"><span class="py">chūzūchē</span><span class="ru">такси</span></div>
+        </div>
+        <div class="tile c8" onclick="this.classList.toggle('flipped')">
+            <div class="front">去</div>
+            <div class="back"><span class="py">qù</span><span class="ru">ехать</span></div>
+        </div>
+        <div class="tile c8" onclick="this.classList.toggle('flipped')">
+            <div class="front">医院</div>
+            <div class="back"><span class="py">yīyuàn</span><span class="ru">больница</span></div>
+        </div>
+        <div class="tile c8" onclick="this.classList.toggle('flipped')">
+            <div class="front">工作</div>
+            <div class="back"><span class="py">gōngzuò</span><span class="ru">работать</span></div>
+        </div>
+        <div class="tile punct">。</div>
+    </div>
+
+    <div class="sentence-row">
+        <div class="tile c9" onclick="this.classList.toggle('flipped')">
+            <div class="front">我</div>
+            <div class="back"><span class="py">wǒ</span><span class="ru">мой</span></div>
+        </div>
+        <div class="tile c9" onclick="this.classList.toggle('flipped')">
+            <div class="front">儿子</div>
+            <div class="back"><span class="py">érzi</span><span class="ru">сын</span></div>
+        </div>
+        <div class="tile c9" onclick="this.classList.toggle('flipped')">
+            <div class="front">和</div>
+            <div class="back"><span class="py">hé</span><span class="ru">и</span></div>
+        </div>
+        <div class="tile c9" onclick="this.classList.toggle('flipped')">
+            <div class="front">女儿</div>
+            <div class="back"><span class="py">nǚ'ér</span><span class="ru">дочь</span></div>
+        </div>
+        <div class="tile c9" onclick="this.classList.toggle('flipped')">
+            <div class="front">爱</div>
+            <div class="back"><span class="py">ài</span><span class="ru">любить</span></div>
+        </div>
+        <div class="tile c9" onclick="this.classList.toggle('flipped')">
+            <div class="front">在</div>
+            <div class="back"><span class="py">zài</span><span class="ru">на</span></div>
+        </div>
+        <div class="tile c9" onclick="this.classList.toggle('flipped')">
+            <div class="front">椅子</div>
+            <div class="back"><span class="py">yǐzi</span><span class="ru">стул</span></div>
+        </div>
+        <div class="tile c9" onclick="this.classList.toggle('flipped')">
+            <div class="front">上</div>
+            <div class="back"><span class="py">shàng</span><span class="ru">сверху</span></div>
+        </div>
+        <div class="tile c9" onclick="this.classList.toggle('flipped')">
+            <div class="front">睡觉</div>
+            <div class="back"><span class="py">shuìjiào</span><span class="ru">спать</span></div>
+        </div>
+        <div class="tile punct">。</div>
+    </div>
+
+    <div class="sentence-row">
+        <div class="tile c10" onclick="this.classList.toggle('flipped')">
+            <div class="front">我</div>
+            <div class="back"><span class="py">wǒ</span><span class="ru">я</span></div>
+        </div>
+        <div class="tile c10" onclick="this.classList.toggle('flipped')">
+            <div class="front">看见</div>
+            <div class="back"><span class="py">kànjiàn</span><span class="ru">видеть</span></div>
+        </div>
+        <div class="tile c10" onclick="this.classList.toggle('flipped')">
+            <div class="front">桌子</div>
+            <div class="back"><span class="py">zhuōzi</span><span class="ru">стол</span></div>
+        </div>
+        <div class="tile c10" onclick="this.classList.toggle('flipped')">
+            <div class="front">下</div>
+            <div class="back"><span class="py">xià</span><span class="ru">под</span></div>
+        </div>
+        <div class="tile c10" onclick="this.classList.toggle('flipped')">
+            <div class="front">有</div>
+            <div class="back"><span class="py">yǒu</span><span class="ru">есть</span></div>
+        </div>
+        <div class="tile c10" onclick="this.classList.toggle('flipped')">
+            <div class="front">一个</div>
+            <div class="back"><span class="py">yí ge</span><span class="ru">один</span></div>
+        </div>
+        <div class="tile c10" onclick="this.classList.toggle('flipped')">
+            <div class="front">电脑</div>
+            <div class="back"><span class="py">diànnǎo</span><span class="ru">ПК</span></div>
+        </div>
+        <div class="tile punct">，</div>
+        <div class="tile c10" onclick="this.classList.toggle('flipped')">
+            <div class="front">电脑</div>
+            <div class="back"><span class="py">diànnǎo</span><span class="ru">ПК</span></div>
+        </div>
+        <div class="tile c10" onclick="this.classList.toggle('flipped')">
+            <div class="front">里面</div>
+            <div class="back"><span class="py">lǐmiàn</span><span class="ru">внутри</span></div>
+        </div>
+        <div class="tile c10" onclick="this.classList.toggle('flipped')">
+            <div class="front">有</div>
+            <div class="back"><span class="py">yǒu</span><span class="ru">есть</span></div>
+        </div>
+        <div class="tile c10" onclick="this.classList.toggle('flipped')">
+            <div class="front">电影</div>
+            <div class="back"><span class="py">diànyǐng</span><span class="ru">фильм</span></div>
+        </div>
+        <div class="tile punct">。</div>
+    </div>
+
+    <div class="sentence-row">
+        <div class="tile c11" onclick="this.classList.toggle('flipped')">
+            <div class="front">我</div>
+            <div class="back"><span class="py">wǒ</span><span class="ru">я</span></div>
+        </div>
+        <div class="tile c11" onclick="this.classList.toggle('flipped')">
+            <div class="front">听</div>
+            <div class="back"><span class="py">tīng</span><span class="ru">слушать</span></div>
+        </div>
+        <div class="tile c11" onclick="this.classList.toggle('flipped')">
+            <div class="front">李</div>
+            <div class="back"><span class="py">Lǐ</span><span class="ru">Ли</span></div>
+        </div>
+        <div class="tile c11" onclick="this.classList.toggle('flipped')">
+            <div class="front">小姐</div>
+            <div class="back"><span class="py">xiǎojiě</span><span class="ru">мисс</span></div>
+        </div>
+        <div class="tile c11" onclick="this.classList.toggle('flipped')">
+            <div class="front">说</div>
+            <div class="back"><span class="py">shuō</span><span class="ru">говорить</span></div>
+        </div>
+        <div class="tile punct">，</div>
+        <div class="tile c11" onclick="this.classList.toggle('flipped')">
+            <div class="front">你们</div>
+            <div class="back"><span class="py">nǐmen</span><span class="ru">вы</span></div>
+        </div>
+        <div class="tile c11" onclick="this.classList.toggle('flipped')">
+            <div class="front">认识</div>
+            <div class="back"><span class="py">rènshi</span><span class="ru">знакомы</span></div>
+        </div>
+        <div class="tile c11" onclick="this.classList.toggle('flipped')">
+            <div class="front">的</div>
+            <div class="back"><span class="py">de</span><span class="ru">частица</span></div>
+        </div>
+        <div class="tile c11" onclick="this.classList.toggle('flipped')">
+            <div class="front">时候</div>
+            <div class="back"><span class="py">shíhou</span><span class="ru">время</span></div>
+        </div>
+        <div class="tile c11" onclick="this.classList.toggle('flipped')">
+            <div class="front">是</div>
+            <div class="back"><span class="py">shì</span><span class="ru">есть</span></div>
+        </div>
+        <div class="tile c11" onclick="this.classList.toggle('flipped')">
+            <div class="front">二零二零</div>
+            <div class="back"><span class="py">èr líng..</span><span class="ru">2020</span></div>
+        </div>
+        <div class="tile c11" onclick="this.classList.toggle('flipped')">
+            <div class="front">年</div>
+            <div class="back"><span class="py">nián</span><span class="ru">год</span></div>
+        </div>
+        <div class="tile c11" onclick="this.classList.toggle('flipped')">
+            <div class="front">三</div>
+            <div class="back"><span class="py">sān</span><span class="ru">3</span></div>
+        </div>
+        <div class="tile c11" onclick="this.classList.toggle('flipped')">
+            <div class="front">月</div>
+            <div class="back"><span class="py">yuè</span><span class="ru">месяц</span></div>
+        </div>
+        <div class="tile punct">。</div>
+    </div>
+
+    <div class="sentence-row">
+        <div class="tile c12" onclick="this.classList.toggle('flipped')">
+            <div class="front">你</div>
+            <div class="back"><span class="py">nǐ</span><span class="ru">ты</span></div>
+        </div>
+        <div class="tile c12" onclick="this.classList.toggle('flipped')">
+            <div class="front">在</div>
+            <div class="back"><span class="py">zài</span><span class="ru">в</span></div>
+        </div>
+        <div class="tile c12" onclick="this.classList.toggle('flipped')">
+            <div class="front">前面</div>
+            <div class="back"><span class="py">qiánmiàn</span><span class="ru">спереди</span></div>
+        </div>
+        <div class="tile c12" onclick="this.classList.toggle('flipped')">
+            <div class="front">的</div>
+            <div class="back"><span class="py">de</span><span class="ru">частица</span></div>
+        </div>
+        <div class="tile c12" onclick="this.classList.toggle('flipped')">
+            <div class="front">学校</div>
+            <div class="back"><span class="py">xuéxiào</span><span class="ru">школа</span></div>
+        </div>
+        <div class="tile c12" onclick="this.classList.toggle('flipped')">
+            <div class="front">里</div>
+            <div class="back"><span class="py">lǐ</span><span class="ru">внутри</span></div>
+        </div>
+        <div class="tile c12" onclick="this.classList.toggle('flipped')">
+            <div class="front">做什么</div>
+            <div class="back"><span class="py">zuò shénme</span><span class="ru">что делаешь</span></div>
+        </div>
+        <div class="tile punct">？</div>
+        <div class="tile c12" onclick="this.classList.toggle('flipped')">
+            <div class="front">我</div>
+            <div class="back"><span class="py">wǒ</span><span class="ru">я</span></div>
+        </div>
+        <div class="tile c12" onclick="this.classList.toggle('flipped')">
+            <div class="front">在</div>
+            <div class="back"><span class="py">zài</span><span class="ru">в процессе</span></div>
+        </div>
+        <div class="tile c12" onclick="this.classList.toggle('flipped')">
+            <div class="front">看电视</div>
+            <div class="back"><span class="py">kàn diànshì</span><span class="ru">смотреть ТВ</span></div>
+        </div>
+        <div class="tile punct">。</div>
+    </div>
+
+    <div class="sentence-row">
+        <div class="tile c13" onclick="this.classList.toggle('flipped')">
+            <div class="front">天气</div>
+            <div class="back"><span class="py">tiānqì</span><span class="ru">погода</span></div>
+        </div>
+        <div class="tile c13" onclick="this.classList.toggle('flipped')">
+            <div class="front">很好</div>
+            <div class="back"><span class="py">hěn hǎo</span><span class="ru">хорошая</span></div>
+        </div>
+        <div class="tile punct">，</div>
+        <div class="tile c13" onclick="this.classList.toggle('flipped')">
+            <div class="front">我</div>
+            <div class="back"><span class="py">wǒ</span><span class="ru">я</span></div>
+        </div>
+        <div class="tile c13" onclick="this.classList.toggle('flipped')">
+            <div class="front">回</div>
+            <div class="back"><span class="py">huí</span><span class="ru">возвр.</span></div>
+        </div>
+        <div class="tile c13" onclick="this.classList.toggle('flipped')">
+            <div class="front">后面</div>
+            <div class="back"><span class="py">hòumiàn</span><span class="ru">сзади</span></div>
+        </div>
+        <div class="tile c13" onclick="this.classList.toggle('flipped')">
+            <div class="front">的</div>
+            <div class="back"><span class="py">de</span><span class="ru">частица</span></div>
+        </div>
+        <div class="tile c13" onclick="this.classList.toggle('flipped')">
+            <div class="front">家</div>
+            <div class="back"><span class="py">jiā</span><span class="ru">дом</span></div>
+        </div>
+        <div class="tile c13" onclick="this.classList.toggle('flipped')">
+            <div class="front">住</div>
+            <div class="back"><span class="py">zhù</span><span class="ru">жить</span></div>
+        </div>
+        <div class="tile punct">。</div>
+        <div class="tile c13" onclick="this.classList.toggle('flipped')">
+            <div class="front">谢谢</div>
+            <div class="back"><span class="py">xièxie</span><span class="ru">спасибо</span></div>
+        </div>
+        <div class="tile punct">，</div>
+        <div class="tile c13" onclick="this.classList.toggle('flipped')">
+            <div class="front">再见</div>
+            <div class="back"><span class="py">zàijiàn</span><span class="ru">пока</span></div>
+        </div>
+        <div class="tile punct">！</div>
+    </div>
+</div>
+
+</body>
+</html>
